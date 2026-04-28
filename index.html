@@ -1,0 +1,325 @@
+</head><!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Pengumuman Kelulusan Kelas XII SMAN 13 TAKALAR</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    width: 400px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: fadeIn 1s;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 12px;
+    width: 90%;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 12px;
+    width: 95%;
+    border: none;
+    background: #4facfe;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00c6ff;
+}
+
+.result {
+    margin-top: 20px;
+}
+
+.lulus {
+    color: green;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Pengumuman Kelulusan Kelas XII SMAN 13 TAKALAR</h2>
+    <input type="text" id="nisn" placeholder="Masukkan NISN">
+    <br>
+    <button onclick="cekKelulusan()">Cek</button>
+
+    <div class="result" id="hasil"></div>
+</div>
+
+<script>
+const dataSiswa = [
+{nisn:"0085961736", nama:"Abd. Mutthalib", rombel:"XII. Andromeda 1"},
+{nisn:"0082216477", nama:"ABIDIN NUR", rombel:"XII. Andromeda 1"},
+{nisn:"0099510627", nama:"ADRIAN", rombel:"XII. Andromeda 1"},
+{nisn:"3087117118", nama:"AINUN MUKARRAM", rombel:"XII. Andromeda 1"},
+{nisn:"0085961736", nama:"Abd. Mutthalib", rombel:"XII. Andromeda 1"},
+{nisn:"0082216477", nama:"Abidin Nur", rombel:"XII. Andromeda 1"},
+{nisn:"0099510627", nama:"Adrian", rombel:"XII. Andromeda 1"},
+{nisn:"3087117118", nama:"Ainun Mukarram", rombel:"XII. Andromeda 1"},
+{nisn:"0084366463", nama:"Fakhirah Azzahrani Azis", rombel:"XII. Andromeda 1"},
+{nisn:"0075615920", nama:"Fatmawati", rombel:"XII. Andromeda 1"},
+{nisn:"0098565279", nama:"Juswita", rombel:"XII. Andromeda 1"},
+{nisn:"0087849128", nama:"Kurnia Ningsi", rombel:"XII. Andromeda 1"},
+{nisn:"0088943991", nama:"M. Farlan Aldiandsyah", rombel:"XII. Andromeda 1"},
+{nisn:"0085998777", nama:"Muh. Aby", rombel:"XII. Andromeda 1"},
+{nisn:"0082897635", nama:"Muh. Fadil Hamzah", rombel:"XII. Andromeda 1"},
+{nisn:"3088778673", nama:"Muh. Parhan", rombel:"XII. Andromeda 1"},
+{nisn:"0088164210", nama:"Muh. Iman Nishar", rombel:"XII. Andromeda 1"},
+{nisn:"0083482003", nama:"Muh. Rizky", rombel:"XII. Andromeda 1"},
+{nisn:"0086692951", nama:"Muhammad Fadli", rombel:"XII. Andromeda 1"},
+{nisn:"0081120594", nama:"Muhammad Fajar", rombel:"XII. Andromeda 1"},
+{nisn:"3075133897", nama:"Muhammad Rahmat Agusalim", rombel:"XII. Andromeda 1"},
+{nisn:"0086341521", nama:"Muhammad Takbir", rombel:"XII. Andromeda 1"},
+{nisn:"0087349380", nama:"Muhammad Wahyu", rombel:"XII. Andromeda 1"},
+{nisn:"0076701714", nama:"Muhammad Yusuf", rombel:"XII. Andromeda 1"},
+{nisn:"3080503866", nama:"Muliaty Sri Wahyuni", rombel:"XII. Andromeda 1"},
+{nisn:"0083195714", nama:"Mustaqim", rombel:"XII. Andromeda 1"},
+{nisn:"3081997722", nama:"Nur Ariqah", rombel:"XII. Andromeda 1"},
+{nisn:"0085831502", nama:"Nur Ikram Hamdi", rombel:"XII. Andromeda 1"},
+{nisn:"0083889187", nama:"Nurhikma", rombel:"XII. Andromeda 1"},
+{nisn:"0082385793", nama:"Nuriksan", rombel:"XII. Andromeda 1"},
+{nisn:"3071101601", nama:"Putri Sri Ayu Lestari", rombel:"XII. Andromeda 1"},
+{nisn:"0081934320", nama:"Rasti", rombel:"XII. Andromeda 1"},
+{nisn:"0087895536", nama:"Salsaria", rombel:"XII. Andromeda 1"},
+{nisn:"0085681862", nama:"Syahriandi", rombel:"XII. Andromeda 1"},
+{nisn:"3082349951", nama:"Abd. Rahman", rombel:"XII. Andromeda 2"},
+{nisn:"0086783393", nama:"Ahmad Fajar", rombel:"XII. Andromeda 2"},
+{nisn:"0086353769", nama:"Ahmad Najamuddin", rombel:"XII. Andromeda 2"},
+{nisn:"0081340073", nama:"Al-Fahriadi", rombel:"XII. Andromeda 2"},
+{nisn:"0088154633", nama:"Aril Saputra", rombel:"XII. Andromeda 2"},
+{nisn:"0085850211", nama:"Asmaul Husna", rombel:"XII. Andromeda 2"},
+{nisn:"0086624502", nama:"Dian Anugra", rombel:"XII. Andromeda 2"},
+{nisn:"0088762435", nama:"Idil Akbar", rombel:"XII. Andromeda 2"},
+{nisn:"0084841665", nama:"Irma", rombel:"XII. Andromeda 2"},
+{nisn:"0087114990", nama:"Irwandi Saputra", rombel:"XII. Andromeda 2"},
+{nisn:"0086243946", nama:"Israwati", rombel:"XII. Andromeda 2"},
+{nisn:"0087245189", nama:"Jumriana", rombel:"XII. Andromeda 2"},
+{nisn:"0084486436", nama:"Madinah Mustari", rombel:"XII. Andromeda 2"},
+{nisn:"0081214646", nama:"Marsa Sirayuki", rombel:"XII. Andromeda 2"},
+{nisn:"0083969969", nama:"Muh. Yusuf", rombel:"XII. Andromeda 2"},
+{nisn:"0087135739", nama:"Muh. Zulkifli Tahir", rombel:"XII. Andromeda 2"},
+{nisn:"0083658506", nama:"Muh. Indra Dewa", rombel:"XII. Andromeda 2"},
+{nisn:"0085193003", nama:"Muhammad Fardan F.R", rombel:"XII. Andromeda 2"},
+{nisn:"0077848407", nama:"Muhammad Hasim Nur", rombel:"XII. Andromeda 2"},
+{nisn:"0084937431", nama:"Muhammad Irsan", rombel:"XII. Andromeda 2"},
+{nisn:"3087782890", nama:"Muhammad Israjuddin", rombel:"XII. Andromeda 2"},
+{nisn:"0082035923", nama:"Muhammad Syahran", rombel:"XII. Andromeda 2"},
+{nisn:"0077236078", nama:"Nur Alisa Auliya", rombel:"XII. Andromeda 2"},
+{nisn:"0087696927", nama:"Nur Padila B", rombel:"XII. Andromeda 2"},
+{nisn:"0083653466", nama:"Nurhidayanti", rombel:"XII. Andromeda 2"},
+{nisn:"0085943757", nama:"Nurul", rombel:"XII. Andromeda 2"},
+{nisn:"0083454879", nama:"Ramadani", rombel:"XII. Andromeda 2"},
+{nisn:"0081498678", nama:"Resa Ariansa", rombel:"XII. Andromeda 2"},
+{nisn:"0092408243", nama:"Rizky Ardiansyah Putra", rombel:"XII. Andromeda 2"},
+{nisn:"0083634824", nama:"Safira Sriwahyuni", rombel:"XII. Andromeda 2"},
+{nisn:"0084843448", nama:"Sugirman Ady Prawira", rombel:"XII. Andromeda 2"},
+{nisn:"0085870012", nama:"Taqwa", rombel:"XII. Andromeda 2"},
+{nisn:"0086668351", nama:"Wanda Awalia Nur", rombel:"XII. Andromeda 2"},
+{nisn:"0085483320", nama:"Zul Qadri", rombel:"XII. Andromeda 2"},
+{nisn:"0098561415", nama:"Abdullahi Rahmat", rombel:"XII. Andromeda 3"},
+{nisn:"0077205095", nama:"Afdal Purna Bakti", rombel:"XII. Andromeda 3"},
+{nisn:"0089252484", nama:"Al Gazali Saputra", rombel:"XII. Andromeda 3"},
+{nisn:"0087921196", nama:"Erni", rombel:"XII. Andromeda 3"},
+{nisn:"0078601682", nama:"Fitrah Zahratul Sita", rombel:"XII. Andromeda 3"},
+{nisn:"0088477544", nama:"Khairun Nisa", rombel:"XII. Andromeda 3"},
+{nisn:"0085196938", nama:"Kurniawan", rombel:"XII. Andromeda 3"},
+{nisn:"0082871458", nama:"Lukman", rombel:"XII. Andromeda 3"},
+{nisn:"0085779202", nama:"Mariani", rombel:"XII. Andromeda 3"},
+{nisn:"0082853168", nama:"Muh. Faisal", rombel:"XII. Andromeda 3"},
+{nisn:"0084856736", nama:"Muh. Ilham", rombel:"XII. Andromeda 3"},
+{nisn:"0083501788", nama:"Muh. Putra Jayadi", rombel:"XII. Andromeda 3"},
+{nisn:"0094583499", nama:"Muhammad Ilyas", rombel:"XII. Andromeda 3"},
+{nisn:"0088578402", nama:"Muhammad Rezky", rombel:"XII. Andromeda 3"},
+{nisn:"0087806484", nama:"Muhammad Syahrir", rombel:"XII. Andromeda 3"},
+{nisn:"0084829390", nama:"Muhammad Yusuf", rombel:"XII. Andromeda 3"},
+{nisn:"0085987121", nama:"Mutiara", rombel:"XII. Andromeda 3"},
+{nisn:"0079575132", nama:"Nayla Citra", rombel:"XII. Andromeda 3"},
+{nisn:"0084157048", nama:"Nur Annisa", rombel:"XII. Andromeda 3"},
+{nisn:"0085346399", nama:"Nur Hardiyanti", rombel:"XII. Andromeda 3"},
+{nisn:"0101223179", nama:"Nur Wahida", rombel:"XII. Andromeda 3"},
+{nisn:"0084372794", nama:"Nurzalsabila Ramadani", rombel:"XII. Andromeda 3"},
+{nisn:"0087686143", nama:"Radhi Risqullah", rombel:"XII. Andromeda 3"},
+{nisn:"0086431096", nama:"Rasti", rombel:"XII. Andromeda 3"},
+{nisn:"0082271196", nama:"Resky Fausan", rombel:"XII. Andromeda 3"},
+{nisn:"0086162675", nama:"Rifaldi", rombel:"XII. Andromeda 3"},
+{nisn:"3095085119", nama:"Rifky Saputra", rombel:"XII. Andromeda 3"},
+{nisn:"0085369082", nama:"Rini Anriyani Sair", rombel:"XII. Andromeda 3"},
+{nisn:"0087043371", nama:"Sri Andiani", rombel:"XII. Andromeda 3"},
+{nisn:"0083983307", nama:"Wahyu Nur Alamsyah", rombel:"XII. Andromeda 3"},
+{nisn:"0089999605", nama:"Wawansyah", rombel:"XII. Andromeda 3"},
+{nisn:"0084286455", nama:"Zulfikar", rombel:"XII. Andromeda 3"},
+{nisn:"0087176118", nama:"Abdullah Zahran", rombel:"XII. Quantum Sains 1"},
+{nisn:"0086525547", nama:"Alfina", rombel:"XII. Quantum Sains 1"},
+{nisn:"0081491529", nama:"Alifiya Syam", rombel:"XII. Quantum Sains 1"},
+{nisn:"0088862519", nama:"Andi Aura Muftiah", rombel:"XII. Quantum Sains 1"},
+{nisn:"0089718718", nama:"Anggung Aulia Futri", rombel:"XII. Quantum Sains 1"},
+{nisn:"0083448804", nama:"Asriani", rombel:"XII. Quantum Sains 1"},
+{nisn:"0081974772", nama:"Ayunda Tataria Putri", rombel:"XII. Quantum Sains 1"},
+{nisn:"0088273187", nama:"Fajrin", rombel:"XII. Quantum Sains 1"},
+{nisn:"0048792296", nama:"Fitri Ramadhani", rombel:"XII. Quantum Sains 1"},
+{nisn:"0084119197", nama:"Hasir", rombel:"XII. Quantum Sains 1"},
+{nisn:"0086105974", nama:"Herlina", rombel:"XII. Quantum Sains 1"},
+{nisn:"0088173249", nama:"Jumria", rombel:"XII. Quantum Sains 1"},
+{nisn:"0098365162", nama:"Khailah Azzahrah", rombel:"XII. Quantum Sains 1"},
+{nisn:"0083208658", nama:"Mawar", rombel:"XII. Quantum Sains 1"},
+{nisn:"0082544834", nama:"Muh. Syamsardika", rombel:"XII. Quantum Sains 1"},
+{nisn:"0087835190", nama:"Muhammad Rifki", rombel:"XII. Quantum Sains 1"},
+{nisn:"0081620355", nama:"Muhammad Rizky", rombel:"XII. Quantum Sains 1"},
+{nisn:"0088339400", nama:"Muhammad Zulfikri", rombel:"XII. Quantum Sains 1"},
+{nisn:"0089382871", nama:"Nira Amita Talib", rombel:"XII. Quantum Sains 1"},
+{nisn:"0083261282", nama:"Nur Aina", rombel:"XII. Quantum Sains 1"},
+{nisn:"0081607016", nama:"Nur Alfadilah", rombel:"XII. Quantum Sains 1"},
+{nisn:"0097970828", nama:"Nur Anisa", rombel:"XII. Quantum Sains 1"},
+{nisn:"0086883882", nama:"Nur Fadillah", rombel:"XII. Quantum Sains 1"},
+{nisn:"0082644471", nama:"Nur Hasna", rombel:"XII. Quantum Sains 1"},
+{nisn:"0089736531", nama:"Nurul Ikhsani R", rombel:"XII. Quantum Sains 1"},
+{nisn:"0086193104", nama:"Putri Maharani", rombel:"XII. Quantum Sains 1"},
+{nisn:"0097916047", nama:"Rosmita", rombel:"XII. Quantum Sains 1"},
+{nisn:"0087663259", nama:"Sakinah", rombel:"XII. Quantum Sains 1"},
+{nisn:"0083331885", nama:"Siti Rahma", rombel:"XII. Quantum Sains 1"},
+{nisn:"0081936774", nama:"Sitti Annisah", rombel:"XII. Quantum Sains 1"},
+{nisn:"0087982760", nama:"Sri Ayu Irmawati", rombel:"XII. Quantum Sains 1"},
+{nisn:"0083823489", nama:"Wahdhini Ramadhani", rombel:"XII. Quantum Sains 1"},
+{nisn:"0081312276", nama:"Wani", rombel:"XII. Quantum Sains 1"},
+{nisn:"0088867690", nama:"Yuli", rombel:"XII. Quantum Sains 1"},
+{nisn:"0082209516", nama:"Ziskawati", rombel:"XII. Quantum Sains 1"},
+{nisn:"0082187997", nama:"Artika Syahrani Putri", rombel:"XII. Quantum Sains 2"},
+{nisn:"0087489625", nama:"Ayu Andira", rombel:"XII. Quantum Sains 2"},
+{nisn:"0082382778", nama:"Deastri Aslita", rombel:"XII. Quantum Sains 2"},
+{nisn:"0099466762", nama:"Farhan Ananta Syamsuddin", rombel:"XII. Quantum Sains 2"},
+{nisn:"0084709525", nama:"Hasma", rombel:"XII. Quantum Sains 2"},
+{nisn:"0087905644", nama:"Hijrah", rombel:"XII. Quantum Sains 2"},
+{nisn:"0083593873", nama:"Hirawati", rombel:"XII. Quantum Sains 2"},
+{nisn:"0084293104", nama:"Jihan Balqis Putri Nabil", rombel:"XII. Quantum Sains 2"},
+{nisn:"3086006611", nama:"Karmila", rombel:"XII. Quantum Sains 2"},
+{nisn:"0085482378", nama:"Magfira", rombel:"XII. Quantum Sains 2"},
+{nisn:"0085009888", nama:"Muh. Ilham Firdaus", rombel:"XII. Quantum Sains 2"},
+{nisn:"0089790209", nama:"Muhammad Altha Qitzhar", rombel:"XII. Quantum Sains 2"},
+{nisn:"0088487450", nama:"Muhammad Ansyar", rombel:"XII. Quantum Sains 2"},
+{nisn:"0083673652", nama:"Muhammad Iksan", rombel:"XII. Quantum Sains 2"},
+{nisn:"0087131463", nama:"Muhammad Rifky", rombel:"XII. Quantum Sains 2"},
+{nisn:"0087002360", nama:"Muhlisaatul Amelia", rombel:"XII. Quantum Sains 2"},
+{nisn:"0088966573", nama:"Mutmainnah", rombel:"XII. Quantum Sains 2"},
+{nisn:"0083765735", nama:"Nahda Hidayanti", rombel:"XII. Quantum Sains 2"},
+{nisn:"0093309086", nama:"Nur Annisa", rombel:"XII. Quantum Sains 2"},
+{nisn:"0082364101", nama:"Nur Aziza", rombel:"XII. Quantum Sains 2"},
+{nisn:"0082524643", nama:"Nur Insani Lestari", rombel:"XII. Quantum Sains 2"},
+{nisn:"0086260626", nama:"Nur Syafira", rombel:"XII. Quantum Sains 2"},
+{nisn:"0081720205", nama:"Nurannisa", rombel:"XII. Quantum Sains 2"},
+{nisn:"0088051866", nama:"Nurul Aisyah", rombel:"XII. Quantum Sains 2"},
+{nisn:"0087240527", nama:"Nurwahida", rombel:"XII. Quantum Sains 2"},
+{nisn:"0083654896", nama:"Rahmadani", rombel:"XII. Quantum Sains 2"},
+{nisn:"3083067111", nama:"Resky Adityah", rombel:"XII. Quantum Sains 2"},
+{nisn:"0082215057", nama:"Rezki Amelia", rombel:"XII. Quantum Sains 2"},
+{nisn:"0076737839", nama:"Salsabila Putri", rombel:"XII. Quantum Sains 2"},
+{nisn:"0061993656", nama:"Salwa Ayunin Putri", rombel:"XII. Quantum Sains 2"},
+{nisn:"0083928645", nama:"Sansuharni", rombel:"XII. Quantum Sains 2"},
+{nisn:"0081064389", nama:"Sitti Nur Amelia", rombel:"XII. Quantum Sains 2"},
+{nisn:"0086721209", nama:"Sri Ainun Jariyah", rombel:"XII. Quantum Sains 2"},
+{nisn:"0091691932", nama:"Syahrini", rombel:"XII. Quantum Sains 2"},
+{nisn:"0084325487", nama:"Syamsinar", rombel:"XII. Quantum Sains 2"},
+{nisn:"0084317437", nama:"Wahyu Pratama", rombel:"XII. Quantum Sains 2"},
+{nisn:"0085544095", nama:"Andika", rombel:"XII. Quantum Sains 3"},
+{nisn:"0084104222", nama:"Dirga", rombel:"XII. Quantum Sains 3"},
+{nisn:"3082294904", nama:"Diva Latifa", rombel:"XII. Quantum Sains 3"},
+{nisn:"0085619897", nama:"Fathir Abdullah", rombel:"XII. Quantum Sains 3"},
+{nisn:"0086315732", nama:"Fauziah Istiqlaliah", rombel:"XII. Quantum Sains 3"},
+{nisn:"0084945970", nama:"Indriana Tauhid Putri", rombel:"XII. Quantum Sains 3"},
+{nisn:"0083366643", nama:"Irma Sucianti", rombel:"XII. Quantum Sains 3"},
+{nisn:"0085910742", nama:"Irmawati Amnur", rombel:"XII. Quantum Sains 3"},
+{nisn:"0084862836", nama:"Jumriani", rombel:"XII. Quantum Sains 3"},
+{nisn:"0088709193", nama:"Maghfirah Nurman", rombel:"XII. Quantum Sains 3"},
+{nisn:"0087407082", nama:"Maulidya Putri", rombel:"XII. Quantum Sains 3"},
+{nisn:"3074929096", nama:"Muhammad Fatir", rombel:"XII. Quantum Sains 3"},
+{nisn:"0083829275", nama:"Muhammad Sulkifli", rombel:"XII. Quantum Sains 3"},
+{nisn:"0099765845", nama:"Musfira", rombel:"XII. Quantum Sains 3"},
+{nisn:"0082145018", nama:"Nur Annisa", rombel:"XII. Quantum Sains 3"},
+{nisn:"0077170517", nama:"Nur Aulia Syam", rombel:"XII. Quantum Sains 3"},
+{nisn:"0086796021", nama:"Nur Insani Maulida", rombel:"XII. Quantum Sains 3"},
+{nisn:"0089399178", nama:"Nur Rezki Aulia", rombel:"XII. Quantum Sains 3"},
+{nisn:"3095353534", nama:"Nur Wanda", rombel:"XII. Quantum Sains 3"},
+{nisn:"0081838125", nama:"Nurfaizah", rombel:"XII. Quantum Sains 3"},
+{nisn:"0087134148", nama:"Nursasah", rombel:"XII. Quantum Sains 3"},
+{nisn:"0086335819", nama:"Nurul Mutiara Fajriyah", rombel:"XII. Quantum Sains 3"},
+{nisn:"0071042907", nama:"Putri Amelia", rombel:"XII. Quantum Sains 3"},
+{nisn:"0076495403", nama:"Rasul Mattotorang Bachtiar", rombel:"XII. Quantum Sains 3"},
+{nisn:"0084754541", nama:"Rindi Cantika Putri Sahir", rombel:"XII. Quantum Sains 3"},
+{nisn:"0085828185", nama:"Sahwati", rombel:"XII. Quantum Sains 3"},
+{nisn:"0084614848", nama:"Salsabila Ramadani", rombel:"XII. Quantum Sains 3"},
+{nisn:"0088566998", nama:"Sinta", rombel:"XII. Quantum Sains 3"},
+{nisn:"0088112673", nama:"Siti Rabiah Ramadhani", rombel:"XII. Quantum Sains 3"},
+{nisn:"0075505213", nama:"Sofyan", rombel:"XII. Quantum Sains 3"},
+{nisn:"0083777051", nama:"Sri Rahmi Putri", rombel:"XII. Quantum Sains 3"},
+{nisn:"3084588827", nama:"St Hafsyah S", rombel:"XII. Quantum Sains 3"},
+{nisn:"0083416366", nama:"Sulfikar Rauf Salam", rombel:"XII. Quantum Sains 3"},
+{nisn:"0088489214", nama:"Wahda Nia", rombel:"XII. Quantum Sains 3"},
+{nisn:"0089872480", nama:"Wilda Apriliana", rombel:"XII. Quantum Sains 3"},
+{nisn:"0086890824", nama:"Zartika Zainuddin", rombel:"XII. Quantum Sains 3"}
+];
+
+function cekKelulusan(){
+    const nisn = document.getElementById("nisn").value;
+    const siswa = dataSiswa.find(s => s.nisn === nisn);
+
+    if(siswa){
+        document.getElementById("hasil").innerHTML = `
+            <p><b>Nama:</b> ${siswa.nama}</p>
+            <p><b>Rombel:</b> ${siswa.rombel}</p>
+            <p class="lulus">STATUS: LULUS</p>
+            <button onclick="cetakPDF('${siswa.nama}','${siswa.nisn}','${siswa.rombel}')">
+                Cetak Bukti Kelulusan
+            </button>
+        `;
+    } else {
+        document.getElementById("hasil").innerHTML = `<p style="color:red;">Data tidak ditemukan</p>`;
+    }
+}
+
+async function cetakPDF(nama, nisn, rombel){
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    doc.text("BUKTI KELULUSAN", 70, 20);
+    doc.text("Nama: " + nama, 20, 40);
+    doc.text("NISN: " + nisn, 20, 50);
+    doc.text("Rombel: " + rombel, 20, 60);
+    doc.text("Status: LULUS", 20, 70);
+
+    doc.save("kelulusan.pdf");
+}
+</script>
+
+</body>
+</html>
